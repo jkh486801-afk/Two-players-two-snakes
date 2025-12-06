@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Players, Two Snakes</title>
+<style>
+html,body{height:100%}
+body{margin:0;background:url('src/background.png') center/cover no-repeat fixed;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+#hud{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-around;background:#111;border-bottom:1px solid #222}
+.badge{padding:6px 10px;background:#222;border:1px solid #333;border-radius:6px}
+#container{display:flex;align-items:center;justify-content:center;height:calc(100vh - 64px);overflow:auto}
+canvas{background:transparent;border:1px solid #333}
+#overlay{position:absolute;inset:64px 0 0 0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.modal{background:rgba(0,0,0,0.8);border:1px solid #333;border-radius:8px;padding:24px;text-align:center}
+.modal button{margin-top:12px;padding:10px 16px;border-radius:6px;border:1px solid #444;background:#222;color:#fff;cursor:pointer}
+.p1{color:#f6d743}
+.p2{color:#39c5bb}
+</style>
+</head>
+<body>
+<div id="hud">
+  <div class="badge">Round <span id="round">1</span> / 3</div>
+  <div class="badge">Stage <span id="stage">1</span></div>
+  <div class="badge">Timer: <span id="timer">--</span></div>
+  <div class="badge">P1 Score: <span id="p1Score">0</span></div>
+  <div class="badge">P2 Score: <span id="p2Score">0</span></div>
+  <div class="badge">Mode: <span id="modeLabel">Multiplayer</span></div>
+  <div class="badge">Message: <span id="message">Choose a mode</span></div>
+  <div class="badge"><button id="startBtn">Start Round</button> <button id="singleBtn">Singleplayer</button> <button id="multiBtn">Multiplayer</button></div>
+</div>
+<div id="container">
+  <canvas id="game" width="800" height="600"></canvas>
+  <div id="overlay"></div>
+  <audio id="eatAudio" src="" preload="none"></audio>
+</div>
+<script src="src/game.js"></script>
+</body>
+</html>
